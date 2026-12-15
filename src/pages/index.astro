@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const [lead, ...rest] = projects;
+---
+
+<Base title="Mark O&rsquo;Hanlon &mdash; Design">
+  <section class="page intro">
+    <p class="lede measure">
+      Brand, environmental and motion design. I work across identity systems,
+      wayfinding, film and the web &mdash; most recently for museums, airports
+      and destinations.
+    </p>
+  </section>
+
+  {lead && (
+    <>
+      <a href={`/work/${lead.id}/`} class="bleed lead-link">
+        {lead.data.cover ? (
+          <img class="lead-img" src={lead.data.cover} alt={lead.data.coverAlt} width="2400" height="1200" />
+        ) : (
+          <div class="lead-img placeholder" role="img" aria-label={lead.data.coverAlt || lead.data.title}></div>
+        )}
+      </a>
+      <div class="page">
+        <a href={`/work/${lead.id}/`} class="lead-caption">
+          <h2>{lead.data.title}</h2>
+          <p class="meta">{lead.data.disciplines.join(' · ')} &mdash; {lead.data.year}</p>
+        </a>
+      </div>
+    </>
+  )}
+
+  <section class="page work-grid-wrap">
+    <hr class="rule rule-strong" />
+    <ul class="grid">
+      {rest.map((p) => (
+        <li>
+          <a href={`/work/${p.id}/`} class="card">
+            {p.data.cover ? (
+              <img src={p.data.cover} alt={p.data.coverAlt} width="1200" height="800" loading="lazy" decoding="async" />
+            ) : (
+              <div class="thumb placeholder" role="img" aria-label={p.data.coverAlt || p.data.title}></div>
+            )}
+            <h3>{p.data.title}</h3>
+            <p class="meta">{p.data.disciplines.join(' · ')} &mdash; {p.data.year}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 4rem); }
+  .lede {
+    font-size: clamp(1.375rem, 2.6vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.018em;
+    margin: 0;
+  }
+
+  .lead-link { display: block; }
+  .lead-img {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    max-height: 70vh;
+    object-fit: cover;
+    background: var(--rule);
+  }
+  .placeholder { background: var(--rule); }
+  .lead-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 2rem;
+    padding: 1rem 0 0;
+  }
+  .lead-caption h2 { font-size: var(--step-title); }
+
+  .work-grid-wrap { margin-top: clamp(3.5rem, 8vw, 6rem); }
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 1.75rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .card { display: block; }
+  .card img,
+  .card .thumb {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: var(--rule);
+    transition: opacity 0.18s ease;
+  }
+  .card:hover img { opacity: 0.84; }
+  .card h3 {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    margin-top: 0.85rem;
+  }
+  .card .meta { margin-top: 0.3rem; }
+</style>

@@ -1,0 +1,35 @@
+---
+const path = Astro.url.pathname;
+const isWork = path === '/' || path.startsWith('/work');
+---
+
+<header class="page site-header">
+  <div class="inner">
+    <a href="/" class="wordmark">Mark O&rsquo;Hanlon</a>
+    <nav class="meta nav" aria-label="Main">
+      <a href="/work/" aria-current={isWork ? 'page' : undefined}>Work</a>
+      <a href="/info/" aria-current={path.startsWith('/info') ? 'page' : undefined}>Info</a>
+      <a href="mailto:ohanlondesign@gmail.com">Email</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { padding-top: 1.5rem; }
+  .inner {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .wordmark {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+  .nav { display: flex; gap: 1.5rem; }
+  .nav a { transition: color 0.15s ease; }
+  .nav a:hover { color: var(--ink); }
+  .nav a[aria-current='page'] { color: var(--ink); }
+</style>

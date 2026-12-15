@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ohanlondesign.com/sitemap-index.xml

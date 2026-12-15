@@ -1,0 +1,26 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  framed?: boolean;
+}
+const { src, alt, caption, framed = false } = Astro.props;
+---
+
+<figure class={framed ? 'fig framed' : 'fig'}>
+  <img src={src} alt={alt} loading="lazy" decoding="async" />
+  {caption && <figcaption class="meta">{caption}</figcaption>}
+</figure>
+
+<style>
+  .fig { margin: 0; }
+  .fig img { width: 100%; }
+  .framed img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: #f2f1ec;
+    padding: 7%;
+  }
+  figcaption { margin-top: 0.6rem; }
+</style>

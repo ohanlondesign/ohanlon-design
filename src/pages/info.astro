@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Info &mdash; Mark O&rsquo;Hanlon">
+  <section class="page wrap">
+    <h1>Info</h1>
+    <div class="body measure">
+      <p>
+        I&rsquo;m a designer and video producer based in Pittsburgh. My work spans
+        brand identity, environmental graphics and wayfinding, motion and film,
+        and the websites that hold it all together.
+      </p>
+      <p>
+        Recent work includes a full identity and signage programme for a major
+        science museum, destination campaigns, and brand systems for healthcare
+        and aviation.
+      </p>
+    </div>
+
+    <hr class="rule" />
+    <dl class="meta details">
+      <div>
+        <dt>Services</dt>
+        <dd>Brand identity, art direction, environmental graphics, wayfinding, motion, video, web design</dd>
+      </div>
+      <div>
+        <dt>Tools</dt>
+        <dd>Adobe Creative Suite, Figma, Premiere, After Effects</dd>
+      </div>
+      <div>
+        <dt>Contact</dt>
+        <dd><a href="mailto:ohanlondesign@gmail.com" class="link-underline">ohanlondesign@gmail.com</a></dd>
+      </div>
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .wrap { padding: clamp(3rem, 9vw, 7rem) 0 0; }
+  h1 { font-size: var(--step-display); margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .body {
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    line-height: 1.45;
+    margin-bottom: clamp(3rem, 7vw, 5rem);
+  }
+  .details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin: 0;
+    padding-top: 1.25rem;
+  }
+  dt { color: var(--ink); font-style: italic; margin-bottom: 0.25rem; }
+  dd { margin: 0; }
+</style>

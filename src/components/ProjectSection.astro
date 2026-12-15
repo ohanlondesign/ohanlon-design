@@ -1,0 +1,96 @@
+---
+import Figure from './Figure.astro';
+import YouTube from './YouTube.astro';
+
+interface Props {
+  section: {
+    title: string;
+    roles: string[];
+    note?: string;
+    link?: { label: string; url: string };
+    images: { src: string; alt: string; caption?: string; width: 'column' | 'wide' | 'full' }[];
+    videos: { id: string; title: string }[];
+  };
+}
+const { section } = Astro.props;
+const columnImages = section.images.filter((i) => i.width === 'column');
+const wideImages = section.images.filter((i) => i.width === 'wide');
+const fullImages = section.images.filter((i) => i.width === 'full');
+const isEmpty = section.images.length === 0 && section.videos.length === 0;
+---
+
+<section class="sec">
+  <hr class="rule" />
+  <div class="head">
+    <h2>{section.title}</h2>
+    <div class="meta side">
+      {section.roles.length > 0 && <p class="roles">{section.roles.join(' · ')}</p>}
+      {section.link && (
+        <p>
+          <a href={section.link.url} class="link-underline" rel="noopener">{section.link.label}</a>
+        </p>
+      )}
+    </div>
+  </div>
+
+  {section.note && <p class="measure note">{section.note}</p>}
+
+  {isEmpty && <p class="meta placeholder">Assets pending.</p>}
+
+  {fullImages.length > 0 && (
+    <div class="full-stack">
+      {fullImages.map((img) => <Figure src={img.src} alt={img.alt} caption={img.caption} />)}
+    </div>
+  )}
+
+  {wideImages.length > 0 && (
+    <div class="wide-stack">
+      {wideImages.map((img) => <Figure src={img.src} alt={img.alt} caption={img.caption} />)}
+    </div>
+  )}
+
+  {columnImages.length > 0 && (
+    <div class="grid">
+      {columnImages.map((img) => <Figure src={img.src} alt={img.alt} caption={img.caption} framed />)}
+    </div>
+  )}
+
+  {section.videos.length > 0 && (
+    <div class="videos">
+      {section.videos.map((v) => <YouTube id={v.id} title={v.title} />)}
+    </div>
+  )}
+</section>
+
+<style>
+  .sec { margin-top: clamp(3rem, 7vw, 5.5rem); }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-top: 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+  h2 { font-size: var(--step-head); }
+  .side { text-align: right; max-width: 34ch; }
+  .side p { margin: 0; }
+  .roles { text-transform: none; }
+  .note { margin-bottom: 1.75rem; color: var(--ink-soft); }
+  .placeholder { font-style: italic; }
+  .grid,
+  .videos,
+  .wide-stack,
+  .full-stack {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+  .grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .videos { margin-top: clamp(1rem, 2.5vw, 2rem); }
+  .wide-stack { margin-bottom: clamp(1rem, 2.5vw, 2rem); }
+  .full-stack { margin-bottom: clamp(1rem, 2.5vw, 2rem); }
+  @media (max-width: 640px) {
+    .side { text-align: left; }
+  }
+</style>

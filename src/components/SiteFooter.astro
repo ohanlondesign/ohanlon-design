@@ -1,0 +1,23 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="page site-footer">
+  <hr class="rule" />
+  <div class="inner meta">
+    <span>Mark O&rsquo;Hanlon &mdash; Pittsburgh, PA</span>
+    <a href="mailto:ohanlondesign@gmail.com" class="link-underline">ohanlondesign@gmail.com</a>
+    <span>&copy; {year}</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: clamp(4rem, 10vw, 8rem); padding-bottom: 3rem; }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    justify-content: space-between;
+    padding-top: 1rem;
+  }
+</style>
